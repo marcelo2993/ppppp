@@ -1,0 +1,193 @@
+:root {
+  /* Colores principales */
+  --color-primario:    #2563eb;
+  --color-secundario:  #1e40af;
+  --color-acento:      #f59e0b;
+
+  /* Textos */
+  --color-texto:       #111827;
+  --color-texto-suave: #6b7280;
+
+  /* Fondos */
+  --color-fondo:       #ffffff;
+  --color-fondo-suave: #f9fafb;
+
+    /* Tipografía */
+  --fuente-principal:  'Segoe UI', sans-serif;
+  --tamaño-base:       1rem;        /* 16px */
+  --tamaño-lg:         1.125rem;   /* 18px */
+  --tamaño-xl:         1.5rem;     /* 24px */
+  --tamaño-2xl:        2rem;       /* 32px */
+  --tamaño-3xl:        2.5rem;     /* 40px */
+
+  /* Espaciado */
+  --espacio-sm:        0.5rem;
+  --espacio-md:        1rem;
+  --espacio-lg:        2rem;
+  --espacio-xl:        4rem;
+   /* Bordes */
+  --radio-sm:          4px;
+  --radio-md:          8px;
+  --radio-lg:          16px;
+
+  /* Ancho máximo del contenido */
+  --ancho-maximo:      1100px;
+}
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin:     0;
+  padding:    0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family:      var(--fuente-principal);
+  font-size:        var(--tamaño-base);
+  color:            var(--color-texto);
+  background-color: var(--color-fondo);
+  line-height:      1.6;
+}
+img {
+  max-width: 100%;
+  display:   block;
+}
+
+a {
+  color:           inherit;
+  text-decoration: none;
+}
+/* Contenedor centrado reutilizable */
+.contenedor {
+  max-width: var(--ancho-maximo);
+  margin:    0 auto;
+  padding:   0 var(--espacio-lg);
+}
+
+/* Todas las secciones tienen el mismo espaciado vertical */
+section {
+  padding: var(--espacio-xl) 0;
+}
+
+section:nth-child(even) {
+  background-color: var(--color-fondo-suave);
+}
+h1 { font-size: var(--tamaño-3xl); line-height: 1.2; }
+h2 { font-size: var(--tamaño-2xl); line-height: 1.3; }
+h3 { font-size: var(--tamaño-xl);  line-height: 1.4; }
+p  { font-size: var(--tamaño-base); max-width: 65ch; }
+
+header {
+  background-color: var(--color-fondo);
+  border-bottom:    1px solid #e5e7eb;
+  position:         sticky;
+  top:              0;
+  z-index:          100;
+}
+
+nav {
+  display:         flex;
+  justify-content: space-between;
+  align-items:     center;
+  max-width:       var(--ancho-maximo);
+  margin:          0 auto;
+  padding:         var(--espacio-md) var(--espacio-lg);
+}
+nav ul {
+  display:     flex;
+  gap:         var(--espacio-lg);
+  list-style:  none;
+}
+
+nav a:hover {
+  color: var(--color-primario);
+}
+
+.logo {
+  font-size:   var(--tamaño-lg);
+  font-weight: 700;
+  color:       var(--color-primario);
+}
+
+#hero {
+  display:         flex;
+  flex-direction:  column;
+  align-items:     center;
+  text-align:      center;
+  padding:         var(--espacio-xl) var(--espacio-lg);
+  background-color:var(--color-fondo-suave);
+  gap:             var(--espacio-md);
+}
+
+#hero h1 {
+  color: var(--color-primario);
+}
+
+#hero p {
+  color:     var(--color-texto-suave);
+  font-size: var(--tamaño-lg);
+  max-width: 55ch;
+}
+
+.cards-grid {
+  display:               grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap:                   var(--espacio-lg);
+  margin-top:            var(--espacio-lg);
+}
+
+.card {
+  background-color: var(--color-fondo);
+  border:           1px solid #e5e7eb;
+  border-radius:    var(--radio-md);
+  padding:          var(--espacio-lg);
+  transition:       transform 0.2s, box-shadow 0.2s;
+}
+
+.card:hover {
+  transform:  translateY(-4px);
+  box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+}
+.btn-primary {
+  display:          inline-block;
+  background-color: var(--color-primario);
+  color:            #ffffff;
+  padding:          0.75rem 1.5rem;
+  border-radius:    var(--radio-md);
+  font-weight:      600;
+  transition:       background-color 0.2s;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-secundario);
+}
+/* Accesibilidad: indicador visible al navegar con teclado */
+.btn-primary:focus-visible {
+  outline: 3px solid var(--color-acento);
+  outline-offset: 2px;
+}
+/* En pantallas pequeñas el nav se apila verticalmente */
+@media (max-width: 640px) {
+  nav {
+    flex-direction: column;
+    gap:            var(--espacio-md);
+  }
+
+  h1 { font-size: var(--tamaño-2xl); }
+  h2 { font-size: var(--tamaño-xl);  }
+}
+
+
+.animable {
+  opacity: 0;
+  transform: translateY(20px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+
+.animable.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
